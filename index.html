@@ -195,6 +195,32 @@ section{padding:clamp(88px,11vw,150px) 0;position:relative}
 .form .btn:hover{background:#1a2b5c}
 .form-note{font-size:.88rem;color:var(--muted);margin-top:12px;text-align:center}
 
+
+/* ---------- pricing ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(44px,6vw,72px);align-items:stretch}
+.plan{border-radius:24px;padding:34px 30px;background:var(--paper);border:1.5px solid var(--line);display:flex;flex-direction:column}
+.plan.hi{background:var(--navy);color:var(--cream);border-color:var(--navy);box-shadow:0 30px 60px -30px rgba(14,26,58,.6);position:relative}
+.plan .badge{position:absolute;top:-13px;left:30px;background:var(--sun);color:var(--navy);font:700 .72rem/1 "Hanken Grotesk";letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:99px}
+.plan h3{font-size:1.4rem}
+.plan .for{color:var(--muted);margin-top:6px;font-size:.95rem}
+.plan.hi .for{color:rgba(255,248,231,.65)}
+.price{font:800 clamp(2.2rem,4vw,2.9rem)/1 Syne,sans-serif;letter-spacing:-.04em;margin-top:26px}
+.price small{font:500 .95rem "Hanken Grotesk";letter-spacing:0;opacity:.6;margin-right:4px}
+.plan ul{list-style:none;margin:26px 0 30px;display:grid;gap:10px;font-size:.98rem}
+.plan li{display:flex;gap:10px;align-items:baseline}
+.plan li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--sun);transform:translateY(-1px)}
+.plan .btn{margin-top:auto;justify-content:center;background:var(--navy);color:var(--cream)}
+.plan.hi .btn{background:var(--sun);color:var(--navy)}
+.price-note{margin-top:26px;color:var(--muted);font-size:.95rem;text-align:center}
+/* ---------- faq ---------- */
+.faq .grid{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(32px,6vw,90px);align-items:start}
+.qs details{border-bottom:1.5px solid var(--line)}
+.qs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:800 1.15rem/1.3 Syne,sans-serif;letter-spacing:-.02em}
+.qs summary::-webkit-details-marker{display:none}
+.qs summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(14,26,58,.07);font:600 1.2rem/1 "Hanken Grotesk";transition:transform .3s,background .3s}
+.qs details[open] summary::after{transform:rotate(45deg);background:var(--sun)}
+.qs p{color:var(--muted);padding:0 50px 24px 0;max-width:60ch}
+@media (max-width:980px){.plans{grid-template-columns:1fr;max-width:520px;margin-inline:auto}.faq .grid{grid-template-columns:1fr}}
 /* ---------- footer ---------- */
 footer{background:var(--night);color:rgba(255,248,231,.6);padding:40px 0 calc(40px + env(safe-area-inset-bottom))}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:.95rem}
@@ -236,6 +262,7 @@ footer img{height:26px;width:auto}
       <a href="#work">Work</a>
       <a href="#services">Services</a>
       <a href="#process">How it works</a>
+      <a href="#pricing">Pricing</a>
       <a href="#about">About</a>
       <a class="btn btn-sun" href="#contact">Start a project</a>
     </nav>
@@ -412,8 +439,25 @@ footer img{height:26px;width:auto}
   </div>
 </section>
 
+<!-- PRICING -->
+<section class="pricing light" id="pricing">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">Pricing</p>
+      <h2 class="h2">Clear prices, <em>no surprises.</em></h2>
+      <p class="lead">Every project gets a fixed quote before any work starts. These are starting prices; your quote depends on what your business needs.</p>
+    </div>
+    <div class="plans">
+      <article class="plan rv"><h3>One-page site</h3><p class="for">For a new business or a single offer</p><div class="price"><small>from</small>P3,500</div><ul><li>One page, designed from scratch</li><li>One-tap call and WhatsApp buttons</li><li>Domain and hosting for the first year</li><li>Google Business Profile set up</li></ul><a class="btn" href="#contact">Get a quote</a></article>
+      <article class="plan hi rv"><span class="badge">Most popular</span><h3>Business website</h3><p class="for">For restaurants, guesthouses and service businesses</p><div class="price"><small>from</small>P5,000</div><ul><li>Up to 5 sections or pages</li><li>Menu, services or rooms, with prices</li><li>Booking or quote form to your WhatsApp</li><li>Domain, hosting and Google profile</li><li>Free changes for 14 days after launch</li></ul><a class="btn" href="#contact">Get a quote</a></article>
+      <article class="plan rv"><h3>Care plan</h3><p class="for">Keep your site fresh after launch</p><div class="price"><small>from</small>P250<small>/month</small></div><ul><li>Hosting included</li><li>Menu, price and photo updates</li><li>Changes done within 48 hours</li><li>Or P1,500 a year for 4 update rounds</li></ul><a class="btn" href="#contact">Ask about care plans</a></article>
+    </div>
+    <p class="price-note">Prices in pula. 50% to start, 50% at launch, by EFT or Orange Money.</p>
+  </div>
+</section>
+
 <!-- ABOUT -->
-<section class="about light" id="about">
+<section class="about light" id="about" style="background:var(--cream)">
   <div class="wrap grid">
     <div class="body rv">
       <p class="kicker">About</p>
@@ -428,6 +472,26 @@ footer img{height:26px;width:auto}
       <p class="arrow">See also: Bright Dev Studio, websites that put your business in the light.</p>
       <svg class="mark" viewBox="9 0 46 61.3" aria-hidden="true"><rect x="30.7" y="0" width="2.6" height="13" fill="#0e1a3a"/><circle cx="32" cy="31" r="5.5" fill="#fff8e7"/><path d="M12 31a20 20 0 0 1 40 0z" fill="#0e1a3a"/><path d="M21.5 39.5h21L55 57.5Q32 65 9 57.5z" fill="#fff8e7"/></svg>
     </aside>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq light" id="faq">
+  <div class="wrap grid">
+    <div class="rv">
+      <p class="kicker">Questions</p>
+      <h2 class="h2">Good to <em>know.</em></h2>
+      <p class="lead">Something else on your mind? Ask me on WhatsApp.</p>
+    </div>
+    <div class="qs rv">
+      <details><summary>How long does a website take?</summary><p>Usually one to two weeks. You get a working link to try on your phone within a few days, so you can see real progress early.</p></details>
+      <details><summary>Do I need my own domain and hosting?</summary><p>No. I set up your web address and hosting for you, and the first year is included. If you already have a domain, I'll use it.</p></details>
+      <details><summary>I already have a website. Can you redo it?</summary><p>Yes. I'll rebuild it properly and keep your existing address, so customers and Google can still find you.</p></details>
+      <details><summary>Can I update the website myself?</summary><p>Most clients send changes on WhatsApp and I do them, either on a care plan or per update. Small changes are usually done within 48 hours.</p></details>
+      <details><summary>Do you take photos?</summary><p>I don't, but phone photos work well. Send them over and I'll crop and optimise them so they look good and load fast.</p></details>
+      <details><summary>How do I pay?</summary><p>50% to start and 50% when the site goes live, by EFT or Orange Money. Your site only goes live once it's paid in full.</p></details>
+      <details><summary>Do you work outside Gaborone?</summary><p>Yes. I work with businesses across Botswana and South Africa, and with clients worldwide. Everything can be done over WhatsApp and email.</p></details>
+    </div>
   </div>
 </section>
 
